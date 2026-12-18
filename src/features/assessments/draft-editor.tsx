@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
 import { saveDraft, type DraftInput } from "./client";
 import type { AssessmentDraft } from "./draft";
@@ -121,7 +122,7 @@ export default function DraftEditor({ draft }: { draft: AssessmentDraft }) {
         });
       } else if (result.status === 422) {
         setErrors(result.errors);
-        setFeedback({ kind: "error", message: "Check the draft fields and try again." });
+        setFeedback({ kind: "error", message: result.errors.sections?.[0] ?? "Check the draft fields and try again." });
       } else if (result.status === 401 || result.status === 403) {
         setFeedback({ kind: "error", message: "Your staff session ended. Your edits are still here." });
       } else {
@@ -178,6 +179,9 @@ export default function DraftEditor({ draft }: { draft: AssessmentDraft }) {
                 aria-invalid={Boolean(instructionsError)} aria-describedby={instructionsError ? `${section.key}-instructions-error` : undefined}
                 onChange={(event) => editSection(index, "instructions", event.target.value)} />
               {instructionsError && <p className="form-error" id={`${section.key}-instructions-error`}>{instructionsError}</p>}
+              {section.id !== undefined && <Link href={`/assessments/${draft.id}/sections/${section.id}`} onNavigate={(event) => {
+                if (dirty && !window.confirm("Leave this draft and discard your unsaved changes?")) event.preventDefault();
+              }}>Questions</Link>}
               {errors[`sections.${index}.id`] && <p className="form-error">{errors[`sections.${index}.id`][0]}</p>}
             </section>
           );
