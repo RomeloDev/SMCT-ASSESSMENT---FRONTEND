@@ -1,9 +1,6 @@
 const staffApi = "/api/v1/staff";
 
-export async function postStaffSession(
-  action: "login" | "logout",
-  body?: { email: FormDataEntryValue | null; password: FormDataEntryValue | null },
-) {
+export async function staffCsrfToken() {
   const csrf = await fetch(`${staffApi}/csrf`, { cache: "no-store" });
   const token = document.cookie
     .split("; ")
@@ -14,12 +11,19 @@ export async function postStaffSession(
     throw new Error("Could not initialize a secure staff session");
   }
 
+  return decodeURIComponent(token);
+}
+
+export async function postStaffSession(
+  action: "login" | "logout",
+  body?: { email: FormDataEntryValue | null; password: FormDataEntryValue | null },
+) {
   return fetch(`${staffApi}/${action}`, {
     method: "POST",
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "X-XSRF-TOKEN": decodeURIComponent(token),
+      "X-XSRF-TOKEN": await staffCsrfToken(),
     },
     body: body ? JSON.stringify(body) : undefined,
   });

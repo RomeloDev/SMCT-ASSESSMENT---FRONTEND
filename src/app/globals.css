@@ -304,3 +304,127 @@ select {
     margin-top: 1.25rem;
   }
 }
+
+
+.draft-stack,
+.draft-editor,
+.draft-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.draft-stack,
+.draft-editor {
+  margin-top: 1.5rem;
+}
+
+.draft-fields {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.draft-card,
+.draft-save-bar {
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: var(--background);
+  border: 1px solid var(--divider);
+  border-radius: 0.75rem;
+}
+
+.draft-title-card {
+  border-top: 4px solid var(--primary);
+}
+
+.draft-card label {
+  display: block;
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.draft-card label:first-child {
+  margin-top: 0;
+}
+
+.draft-card label span,
+.draft-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.draft-card input,
+.draft-card textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--control-border);
+  border-radius: 0.375rem;
+}
+
+.draft-card textarea {
+  resize: vertical;
+}
+
+.draft-create-fields,
+.draft-section-heading,
+.draft-controls,
+.draft-save-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.draft-create-fields input {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.draft-section-heading,
+.draft-save-bar {
+  justify-content: space-between;
+}
+
+.draft-section-heading h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.draft-add {
+  justify-self: start;
+}
+
+.draft-list,
+.draft-status,
+.draft-save-bar .form-error,
+.draft-stack .empty-state {
+  margin: 0;
+}
+
+.draft-list {
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.draft-list li + li {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--divider);
+}
+
+.draft-card .form-error {
+  margin: 0.25rem 0 0;
+}
+
+.draft-editor button[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.draft-editor button:disabled {
+  cursor: default;
+}
